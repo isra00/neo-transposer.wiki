@@ -1,6 +1,17 @@
-The app integrates Neo-Transposer by requesting automatic transpositions for given songs. The app must keep state of the user token for which it is requesting transpositions. The transpositions are requested trough a REST API whose responses are JSON.
+Your app will integrate Neo-Transposer by requesting automatic transpositions for given songs. The app must keep state of the user token for which it is requesting transpositions. The transpositions are requested trough a REST API with JSON responses.
 
-If the app does not have a token, the user needs to log-in. Log-in occurs in an embedded browser where the NT log-in page is loaded. When the log-in process is finished, the NT web page will call a custom JS function that the app must intercept, since it communicates the user token.
+If the app does not yet have a token, it means that the user needs to log-in. Log-in occurs in an embedded browser where the NT log-in page is loaded, and then the user identification is passed back to the app. When the log-in process is finished, the NT web page will call a custom JS function that the app must intercept, since it communicates the user token.
+
+## User log-in
+
+The identification of users is done in a two-tier fashion. First, the app opens an embedded browser with the Neo-Transposer log-in page:
+
+	http://neo-transposer.com/{language}/login?external={external}&callbackSetUserToken={callback}
+
+* `language`: right now only `en`, `es` and `sw` are supported.
+* `external`: a string identifying the app, e.g. 'MyApp'
+* `callback`: a JavaScript function injected by the app into the embedded browser. The NT web page will invoke this function when the log-in process is done. The function MUST accept one parameter. The NT web page will invoke the function passing the user token as the parameter. This way, the app will get to know the user token and be able to include it in the REST API requests.
+
 
 ## Getting transpositions
 
@@ -28,13 +39,3 @@ Sample response:
 			}
 		]
 	}
-
-## User log-in
-
-The identification of users is done in a two-tier fashion. First, the app opens an embedded browser with the Neo-Transposer log-in page:
-
-	http://neo-transposer.com/{language}/login?external={external}&callbackSetUserToken={callback}
-
-`language`: right now only `en`, `es` and `sw` are supported.
-`external`: a string identifying the app, e.g. 'MyApp'
-`callback`: a JavaScript function injected by the app into the embedded browser. The NT web page will invoke this function when the log-in process is done. The function MUST accept one parameter. The NT web page will invoke the function passing the user token as the parameter. This way, the app will get to know the user token and be able to include it in the REST API requests.
