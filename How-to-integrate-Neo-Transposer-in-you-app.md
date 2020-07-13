@@ -1,6 +1,6 @@
 Your app will integrate Neo-Transposer by requesting automatic transpositions for given songs. The app must keep state of the user token for which it is requesting transpositions. The transpositions are requested trough a REST API with JSON responses.
 
-If the app does not yet have a token, it means that the user needs to log-in. Log-in occurs in an embedded browser where the NT log-in page is loaded, and then the user identification is passed back to the app. When the log-in process is finished, the NT web page will call a custom JS function that the app must intercept, since it communicates the user token.
+If the app does not yet have a token, it means that the user needs to log-in. Log-in occurs in an embedded browser where the NT log-in page is loaded, and then the user identification is passed back to the app. When the log-in process is finished, the NT web page will call a custom JS function that the app must intercept in order to get the user token.
 
 ## User log-in
 
