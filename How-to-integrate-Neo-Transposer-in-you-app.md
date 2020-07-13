@@ -35,7 +35,7 @@ Sample response:
 			{
 				"capo":	"3",
 				"score": "29",
-				"chords": ["Bm", "Em", "F"#7, "Em6"]
+				"chords": ["Bm", "Em", "F#7", "Em6"]
 			}
 		]
 	}
