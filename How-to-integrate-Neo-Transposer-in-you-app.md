@@ -21,6 +21,8 @@ An HTTP request must be done to this URL:
 
 The request MUST include an `Accept: application/json` header. Otherwise, the normal website and not the REST API will be responded.
 
+To get the song IDs for each language you can check the [Neo-Transposer database](https://github.com/isra00/neo-transposer/blob/master/song_data.sql).
+
 Sample response:
 
 	{
@@ -40,4 +42,4 @@ Sample response:
 		]
 	}
 
-[People-compatible transpositions](http://neo-transposer.com/en/people-compatible-transpositions) are not yet supported by the API.
+The response includes two equivalent transpositions ordered ascending by score (easier chords have lower score), so your app should show the first one by default. [People-compatible transpositions](http://neo-transposer.com/en/people-compatible-transpositions) are not yet supported by the API.
