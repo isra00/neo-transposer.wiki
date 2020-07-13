@@ -39,3 +39,5 @@ Sample response:
 			}
 		]
 	}
+
+[People-compatible transpositions](http://neo-transposer.com/en/people-compatible-transpositions) are not yet supported by the API.
